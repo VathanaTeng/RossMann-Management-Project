@@ -1,12 +1,13 @@
 #One analogy for the whole file: the backend is a records office. The SQLite file is the filing cabinet, FastAPI is the clerk at the counter, and Streamlit is the customer who comes with requests.
 
 
-"""店舗情報管理API (FastAPI + SQLite)"""
 import sqlite3
 from pathlib import Path
 from typing import Optional
 
-import pandas as pd
+
+
+import pandas as pd 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 #base set up where the data is stored ('backend' folder) and the database file is 'stores.db'. The seed data is in 'store_info.csv'. The columns of the store data are defined in COLS.
