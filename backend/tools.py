@@ -12,7 +12,7 @@ TOOLS = [
      "input_schema": {"type": "object", "properties": {
          "store": {"type": "integer", "description": "店舗番号"},
          "start_date": {"type": "string", "description": "開始日 YYYY-MM-DD"},
-         "days": {"type": "integer", "description": "日数（1〜120）"},
+         "days": {"type": "integer", "description": "日数（1〜3000）"},
          "promo": {"type": "string", "enum": ["none", "weekdays"],
                    "description": "none=プロモなし, weekdays=月〜金プロモ"}},
          "required": ["store", "start_date", "days"]}},
@@ -51,6 +51,8 @@ def list_weak_stores(threshold=80, limit=10):
     w = fc.acc[fc.acc < threshold].sort_values().head(int(limit))
     return {"threshold": threshold,
             "stores": [{"store": int(i), "accuracy_pct": round(float(v), 1)} for i, v in w.items()]}
+
+
 
 
 def run_tool(name, args):

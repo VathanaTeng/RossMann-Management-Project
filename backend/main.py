@@ -4,6 +4,7 @@
 import sqlite3
 from pathlib import Path
 from typing import Optional
+from chatbot import chat
 
 
 
@@ -117,3 +118,10 @@ def delete_store(store_id: int):
         if cur.rowcount == 0:
             raise HTTPException(404, "店舗が見つかりません")
     return {"deleted": store_id}
+
+class ChatIn(BaseModel):
+    messages: list
+
+@app.post("/chat")
+def chat_endpoint(body: ChatIn):
+    return {"reply": chat(body.messages)}

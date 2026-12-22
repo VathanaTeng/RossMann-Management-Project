@@ -25,7 +25,7 @@ def store_table():
 
 
 def forecast(store, start_date, days=7, promo="none"):
-    days = max(1, min(int(days), 120))
+    days = max(1, min(int(days), 3000))
     si = store_table()
     if int(store) not in set(si['Store']):
         return {"error": f"店舗{store}は見つかりません"}

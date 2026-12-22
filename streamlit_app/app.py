@@ -54,6 +54,7 @@ if st.session_state.get("logged_in"):
     pg = st.navigation([
         st.Page("views/forecast.py", title="売上予測", default=True),
         st.Page("views/stores.py", title="店舗管理"),
+        st.Page("views/chat.py", title="チャットで質問"),
     ])
     with st.sidebar:
         if st.button("ログアウト"):
