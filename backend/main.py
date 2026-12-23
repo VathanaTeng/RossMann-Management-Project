@@ -11,7 +11,7 @@ from chatbot import chat
 import pandas as pd 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-#base set up where the data is stored ('backend' folder) and the database file is 'stores.db'. The seed data is in 'store_info.csv'. The columns of the store data are defined in COLS.
+#base set up where the data is stored ('backend'd folder) and the database file is 'stores.db'. The seed data is in 'store_info.csv'. The columns of the store data are defined in COLS.
 BASE = Path(__file__).parent
 #In pathlib, the / operator joins path pieces. This gives /project/backend/stores.db.
 DB = BASE / 'stores.db'
