@@ -38,7 +38,7 @@ def login():
                 st.session_state["logged_in"] = True
                 st.session_state["attempts"] = 0
                 st.rerun()
-#hmac.compare_digest is a function that compares two strings in a way that is resistant to timing attacks. It returns True if test git the strings are equal, and False otherwise. In this case, it is used to compare the entered password (pw) with the correct password stored in st.secrets["APP_PASSWORD"].               
+#hmac.compare_digest is a function that compares two strings in a  way that is resistant to timing attacks. It returns True if test git the strings are equal, and False otherwise. In this case, it is used to compare the entered password (pw) with the correct password stored in st.secrets["APP_PASSWORD"].               
             else:
                 st.session_state["attempts"] +=1
                 time.sleep(1)
