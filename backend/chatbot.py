@@ -41,7 +41,7 @@ def get_forecast(store: int, start_date: str, days: int = 7, promo: str = "none"
 
 
 def get_store_info(store: int) -> dict:
-    """店舗の情報（タイプ、品揃え、競合、Promo2、メモ）を取得する。"""
+    """店舗の情報（店舗名、タイプ、品揃え、競合、Promo2、メモ）を取得する。"""
     try:
         return tools.get_store_info(store)
     except Exception as e:

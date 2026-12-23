@@ -29,6 +29,7 @@ TOOLS = [
      "input_schema": {"type": "object", "properties": {
          "threshold": {"type": "number", "description": "精度の基準（%）。例 80"},
          "limit": {"type": "integer", "description": "最大件数"}}, "required": []}},
+    
 ]
 
 
@@ -40,7 +41,7 @@ def get_store_info(store):
     return dict(r) if r else {"error": f"店舗{store}は見つかりません"}
 
 
-def get_accuracy(store):
+def get_accuracy(store):    
     s = int(store)
     if s not in fc.acc.index:
         return {"error": f"店舗{store}の精度データがありません"}
@@ -66,5 +67,6 @@ def run_tool(name, args):
         if name == "list_weak_stores":
             return list_weak_stores(args.get("threshold", 80), args.get("limit", 10))
         return {"error": f"未知のツール: {name}"}
+        
     except Exception as e:
         return {"error": f"ツールの実行に失敗しました: {e}"}
