@@ -1,7 +1,7 @@
 import requests
 import streamlit as st
 
-API = "http://localhost:8000"
+API_URL = "http://127.0.0.1:8000"
 st.title("チャットで質問")
 st.caption("売上予測・店舗情報・精度について聞けます（閲覧専用）。数字はモデルとデータベースから取得します。")
 
