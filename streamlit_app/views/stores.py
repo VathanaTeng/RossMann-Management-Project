@@ -4,7 +4,7 @@ import streamlit as st
 
 
 #The frontend connects to the backend through its API, and the API is built with FastAPI.
-API_URL = "http://127.0.0.1:8000"
+API = "http://127.0.0.1:8000"
 st.title("店舗情報管理")
 
 #method is what you want to do: "GET" (read), "POST" (add), "PUT" (edit), "DELETE"
